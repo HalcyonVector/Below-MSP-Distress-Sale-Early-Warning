@@ -8,7 +8,7 @@ export function Method({data}: {data: SiteData}) {
   const match = q.retained_rows ? q.arrival_matched_rows / q.retained_rows : null;
   const weighted = live.pairs.filter((p) => p.weighted_modal).length;
   return (
-    <section className="band band--deep" id="method" aria-labelledby="method-title">
+    <section className="band" id="method" aria-labelledby="method-title">
       <div className="wrap">
         <div className="split">
           <div className="head">

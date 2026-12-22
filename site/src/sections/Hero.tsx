@@ -1,5 +1,5 @@
 import type {SiteData, Pair} from '../lib/data';
-import {cropHindi, cropName, crore, dayRange, int, pct} from '../lib/format';
+import {cropName, crore, dayRange, int, pct} from '../lib/format';
 
 /* Arrival-weighted median modal price, the rate a buyer would chalk up for the day. */
 function boardRate(pairs: Pair[]) {
@@ -27,10 +27,7 @@ export function Hero({data}: {data: SiteData}) {
       <div className="wrap">
         <div className="rateboard">
           <div className="rateboard__slate">
-            <p className="rateboard__sign">
-              <span lang="hi" className="rateboard__sign-hi">आज के भाव</span>
-              <span>Today&rsquo;s rates, {dayRange(first, last)}</span>
-            </p>
+            <p className="rateboard__sign">Mandi rates, {dayRange(first, last)}</p>
             <div className="rateboard__grid">
               <div className="rateboard__head">
                 <h1 className="display">{Math.round(share * 100)}% of mandi grain sold below MSP</h1>
@@ -63,8 +60,7 @@ export function Hero({data}: {data: SiteData}) {
                       return (
                         <tr key={r.crop}>
                           <th scope="row">
-                            {cropHindi(r.crop) && <span lang="hi" className="rates__hi">{cropHindi(r.crop)}</span>}
-                            <span className="rates__en">{cropName(r.crop)}</span>
+                            <span className="rates__crop">{cropName(r.crop)}</span>
                           </th>
                           <td className="num chalk-figure">{int(r.msp)}</td>
                           <td className={`num chalk-figure${under ? ' chalk-figure--below' : ''}`}>{int(r.rate)}</td>

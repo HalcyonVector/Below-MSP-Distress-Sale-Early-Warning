@@ -1,6 +1,4 @@
 import {useMemo, useState} from 'react';
-import {Theme} from '@astryxdesign/core/theme';
-import {mandiTheme} from '../theme';
 import type {MapDistrict, SiteData} from '../lib/data';
 import {crore, int, pct, stateName, titleCase} from '../lib/format';
 
@@ -31,8 +29,7 @@ export function DistrictMap({data}: {data: SiteData}) {
   const reported = map.districts.length;
 
   return (
-    <Theme theme={mandiTheme} mode="light">
-    <section className="band band--slip survey" id="map" aria-labelledby="map-title">
+    <section className="band survey" id="map" aria-labelledby="map-title">
       <div className="wrap survey__grid">
         <figure className="survey__sheet" aria-labelledby="map-caption">
           <svg viewBox={`0 0 ${outlines.width} ${outlines.height}`} role="img"
@@ -90,6 +87,5 @@ export function DistrictMap({data}: {data: SiteData}) {
         </div>
       </div>
     </section>
-    </Theme>
   );
 }

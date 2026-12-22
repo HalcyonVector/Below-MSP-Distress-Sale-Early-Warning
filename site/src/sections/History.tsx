@@ -37,7 +37,7 @@ export function History({data}: {data: SiteData}) {
   }
 
   return (
-    <section className="band band--deep" id="history" aria-labelledby="history-title">
+    <section className="band" id="history" aria-labelledby="history-title">
       <div className="wrap">
         <div className="head">
           <h2 className="h2" id="history-title">

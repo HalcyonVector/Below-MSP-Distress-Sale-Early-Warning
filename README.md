@@ -6,30 +6,30 @@ Built with Python (pandas, LightGBM, scikit-learn, FastAPI, SQLite) for the data
 
 > **What it's for:** see, on the latest report days, how much of India's mandi grain changed hands below the price the government promises, who carries that gap, and which mandis the models expect to fall below it next week, with the evidence to check whether those warnings were any good.
 
-Live demo: not deployed yet. Once the daily workflow runs on GitHub Pages it will be at halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning.
+Live demo: [halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning](https://halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning/)
 
-![The opening rate board: a chalkboard in a wooden frame headed with today's rates, 21% of mandi grain sold below MSP, and paddy, wheat and maize chalked with their MSP, arrival-weighted mandi rate, below-MSP share and a shortfall of 8.83 crore rupees](docs/screenshots/hero-rate-board.jpg)
+![The opening rate board: a chalkboard in a wooden frame with the headline 13% of mandi grain sold below MSP, and paddy, maize and wheat chalked with their MSP, arrival-weighted mandi rate, below-MSP share and a shortfall of 6.48 crore rupees](docs/screenshots/hero-rate-board.jpg)
 
-![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 55% of the gap, nine of them in Uttar Pradesh](docs/screenshots/district-map.jpg)
+![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 51% of the gap, six of them in Uttar Pradesh](docs/screenshots/district-map.jpg)
 
 ---
 
 ## Disclaimer
 
-This is an independent learning project, not an official statistic or a trading signal. Modal mandi quotes are a proxy for what farmers actually receive, arrival quantities are reported unevenly, and sales outside regulated mandis are invisible here. The live window shown on the page covers only two report days, so its shares describe those days, not a season. Warnings are probabilities from a backtested model and most of them will not come true. For policy or procurement decisions, use the Department of Agriculture, CACP and FCI publications linked below.
+This is an independent learning project, not an official statistic or a trading signal. Modal mandi quotes are a proxy for what farmers actually receive, arrival quantities are reported unevenly, and sales outside regulated mandis are invisible here. The live window shown on the page covers only a few report days, so its shares describe those days, not a season. Warnings are probabilities from a backtested model and most of them will not come true. For policy or procurement decisions, use the Department of Agriculture, CACP and FCI publications linked below.
 
 ---
 
 ## Findings
 
-From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merged with the CEDA historical backfill), warning issued 22 December 2026:
+From the seeded archive (Agmarknet live reports for 18 to 22 December 2026 merged with the CEDA historical backfill). Each mandi and crop counts once, at its latest quote in that window:
 
-- **20.9% of matched mandi arrivals sold below MSP** across 1,570 mandi-crop quotes in 1,071 mandis in 19 states. The shortfall against MSP comes to **₹8.83 crore** on **369,895 quintals** sold below it. Every eligible quote on those days had a matched arrival quantity (100% match rate).
-- **Paddy carries almost all of it.** 28.9% of paddy arrivals were below MSP, worth ₹8.13 crore of the gap. Wheat was 18.3% (₹0.36 crore) and maize 7.0% (₹0.34 crore).
-- **Uttar Pradesh is the centre of the gap.** 44.4% of UP's matched arrivals were below MSP, ₹6.67 crore in all, and UP paddy alone holds 71% of the national shortfall.
-- **The gap is concentrated in a few districts.** Of 317 districts that sent quotes, ten hold 55% of the shortfall, and nine of those ten are in Uttar Pradesh. Bahraich (₹0.90 crore, 99% of arrivals below MSP) and Raebareli (₹0.86 crore) lead.
-- **Many quotes sit just above the line.** 77 paddy quotes were within 1% above MSP, which is the population the warning model watches most closely.
-- **Crossings are rare, so the warnings are modest.** Of 1,235 mandi-crop quotes at or above MSP, the 7-day model expects about 13 to cross below it by 29 December 2026. The highest single probability is 11.8% (Budhar APMC, wheat).
+- **13.2% of matched mandi arrivals sold below MSP** across 1,859 mandi-crop quotes in 1,238 mandis in 20 states. The shortfall against MSP comes to **₹6.48 crore** on **374,470 quintals** sold below it. All but one eligible quote had a matched arrival quantity.
+- **Paddy carries most of the rupee gap.** 14.0% of paddy arrivals were below MSP, worth ₹5.12 crore. Wheat had the highest share below (19.6%) but a smaller gap (₹0.45 crore), and maize was 8.5% (₹0.92 crore). The arrival-weighted median paddy quote sat exactly at MSP (₹2,441).
+- **Uttar Pradesh is the centre of the gap.** 41.6% of UP's matched arrivals were below MSP, ₹3.53 crore in all, and UP paddy alone holds 47% of the national shortfall.
+- **The gap is concentrated in a few districts.** Of 334 districts that sent quotes, ten hold 51% of the shortfall and six of those are in Uttar Pradesh. Bahraich (₹0.69 crore, 98% of arrivals below MSP), Jabalpur (₹0.60 crore) and Nowarangpur in Odisha (₹0.43 crore) lead.
+- **Many quotes sit just above the line.** 110 paddy quotes were within 1% above MSP, which is the population the warning model watches most closely.
+- **Crossings are rare, so the warnings are modest.** In the list issued on 22 December 2026, of 1,235 mandi-crop quotes at or above MSP, the 7-day model expects about 13 to cross below it by 29 December 2026. The highest single probability is 11.8% (Budhar APMC, wheat).
 - **The crossing model beats persistence where it matters.** In rolling-season backtests on the CEDA archive (2022-04-01 to 2025-09-30), when only 10% of eligible quotes can be flagged each day, crossing LightGBM catches **44.9%** of new 7-day drops below MSP against **16.5%** for persistence. At 14 days the crossing blend catches 44.5% against 16.8%.
 - **Persistence is still hard to beat on calibration.** On the general benchmark at 7 days LightGBM ranks best (AUROC 0.880), but persistence keeps the lowest Brier score (0.095) and the lowest gap error (MAE ₹70.65 per quintal), so the live list uses persistence for quotes already below MSP.
 - **Some mandis are chronically below.** Across 7,067 quote days in six CEDA history panels, Bhopal gram sat below MSP on 63% of the days it reported.
@@ -53,7 +53,7 @@ From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merge
 
 ### Tracker page
 
-- The look comes from the mandi yard. A chalk rate board in a wooden frame shows each crop's MSP, mandi rate and below-MSP share in Hindi and English. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
+- The look comes from the mandi yard. A chalk rate board in a wooden frame shows each crop's MSP, mandi rate and below-MSP share. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
 - A district survey map of the below-MSP share, with the ten districts that hold most of the gap.
 - A state board drawn as rows of jute sacks (one sack per fixed quantity, vermilion for sold below MSP), the mandi ledger set as a bahi-khata, the warning receipt as a weighbridge slip, and the history calendar as a chalk register.
 - The 12 states with the most arrivals, a searchable and filterable mandi ledger, the 7- and 14-day warning lists with their receipt, a weekly history calendar for each CEDA panel, and the model's recall and calibration charts.
@@ -171,7 +171,7 @@ docs/screenshots/     README screenshots
 3. **Warn.** Features are built only from data published before the issue date. The live models train on all matured outcomes, score today's quotes, and the batch is frozen as canonical JSON with a SHA-256 receipt. Outcomes are locked after three grace days.
 4. **Export.** An immutable snapshot (JSON and Parquet with a manifest of hashes) is written before the current manifest is replaced. `site-data` reduces it to one compact JSON file for the page.
 5. **Daily run.** A GitHub Actions job restores the archive from a private Hugging Face checkpoint, collects recent days, issues warnings, checkpoints the archive, builds the page and deploys it to GitHub Pages. It is gated by the `RUN_DAILY_PIPELINE` repository variable and needs `STATE_HF_REPO`, `HF_TOKEN` and `SOURCE_CONTACT` set. Each run takes a few minutes, which fits a public repository's Actions allowance.
-6. **Page.** A static Vite build that loads `data/site.json`. Its materials come from the mandi itself: the slate and wooden frame of a rate board, blue tarpaulins, jute sacks, a bahi-khata and a weighbridge slip, with vermilion always meaning below MSP and grain gold at or above it.
+6. **Page.** A static Vite build that loads `data/site.json`. A second workflow republishes it to GitHub Pages on every push from the committed `site/public/data/site.json`, so the page stays live before the daily run is configured. Its materials come from the mandi itself: the slate and wooden frame of a rate board, blue tarpaulins, jute sacks, a bahi-khata and a weighbridge slip, with vermilion always meaning below MSP and grain gold at or above it.
 
 ---
 
@@ -187,7 +187,7 @@ docs/screenshots/     README screenshots
 
 - Modal quotes are not transaction prices, and many farmers sell outside regulated mandis, so the share describes reported mandi trade only.
 - Arrival quantities are missing or unreliable for some mandis. Quotes without a matched quantity do not count toward the share.
-- The live window is two report days. Shares and shortfalls on the page are not seasonal totals.
+- The live window is a few report days, refreshed by the daily run once it is configured. Shares and shortfalls on the page are not seasonal totals.
 - Backtests use the latest historical vintage of CEDA data with a simulated reporting lag, so late revisions can flatter retrospective scores. Live scoring of the frozen receipts is the honest test, and it needs weeks of matured outcomes.
 - Crossings below MSP are rare, so probabilities are low and most flagged mandis will not cross. The model is for ranking where to look, not for predicting a specific mandi.
 - History panels cover six CEDA district and crop pairs, not every mandi.

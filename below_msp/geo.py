@@ -45,6 +45,8 @@ ALIASES = {
     "bhadohi_sant_ravi_nagar": "sant_ravidas_nagar_bhadohi", "hathras": "mahamaya_nagar",
     "jalaun_orai": "jalaun", "kasganj": "kanshiram_nagar", "khiri_lakhimpur": "kheri", "lakhimpur": "kheri",
     "mau_maunathbhanjan": "mau", "prayagraj": "allahabad", "medinipur_w": "paschim_medinipur",
+    "alluri_sitharama_raju": "visakhapatnam", "sakti": "janjgir_champa", "mahendragarh_narnaul": "mahendragarh",
+    "pondicherry": "puducherry", "asifabad": "komaram_bheem",
     "thiruppur": "tiruppur", "kanpur": "kanpur_nagar", "delhi": "new_delhi",
 }
 

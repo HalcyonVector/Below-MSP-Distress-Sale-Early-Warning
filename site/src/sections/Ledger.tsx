@@ -93,10 +93,10 @@ export function Ledger({data}: {data: SiteData}) {
 
   return (
     <Theme theme={mandiTheme} mode="light">
-      <section className="band khata-band" id="ledger" aria-labelledby="ledger-title">
+      <section className="band" id="ledger" aria-labelledby="ledger-title">
         <div className="wrap">
           <div className="khata">
-          <div className="khata__cover" aria-hidden="true"><span lang="hi">बही खाता</span></div>
+          <div className="khata__cover" aria-hidden="true" />
           <div className="khata__page">
           <div className="head">
             <h2 className="h2" id="ledger-title">The mandi ledger, {int(pairs.length)} quotes</h2>

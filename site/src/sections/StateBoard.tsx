@@ -23,7 +23,7 @@ export function StateBoard({data}: {data: SiteData}) {
   const rest = live.states_table.length - states.length;
 
   return (
-    <section className="band band--deep" id="where" aria-labelledby="where-title">
+    <section className="band" id="where" aria-labelledby="where-title">
       <div className="wrap">
         <div className="head">
           <h2 className="h2" id="where-title">
