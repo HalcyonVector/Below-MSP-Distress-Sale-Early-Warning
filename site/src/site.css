@@ -98,7 +98,7 @@ body {
   color: var(--mandi-chalk); text-decoration: none; display: inline-flex; align-items: baseline; gap: var(--space-2xs);
 }
 .wordmark__line { color: var(--mandi-below); }
-.nav__links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+.nav__links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
 .nav__links a {
   color: var(--mandi-chalk-muted); text-decoration: none; font-size: var(--text-sm); white-space: nowrap;
   padding-block: var(--space-xs); transition: color var(--dur-short) var(--ease-out);
