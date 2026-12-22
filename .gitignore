@@ -11,7 +11,8 @@ __pycache__/
 
 /site/node_modules/
 /site/dist/
-/site/public/data/
+/site/public/data/*
+!/site/public/data/site.json
 /.hallmark/
 /SPEC.md
 /.claude/
