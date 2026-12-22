@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "below-msp"
+version = "0.1.0"
+description = "Mandi-level MSP tracker and early warning pipeline"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "pandas>=2.2,<3",
+    "pyarrow>=18,<25",
+    "httpx>=0.28,<1",
+    "scikit-learn>=1.6,<2",
+    "lightgbm>=4.5,<5",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "tzdata>=2025.1",
+]
+
+[project.optional-dependencies]
+publish = ["huggingface-hub>=0.32,<2"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+below-msp = "below_msp.cli:main"
+
+[tool.setuptools.package-data]
+below_msp = ["reference/*.csv"]
+
+[tool.setuptools.packages.find]
+include = ["below_msp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

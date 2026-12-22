@@ -1,0 +1,86 @@
+alias,commodity,msp_variant
+"Paddy",paddy,
+"Paddy(Dhan)",paddy,
+"Paddy(Dhan)(Common)",paddy,common
+"Paddy(Dhan)(Grade A)",paddy,grade_a
+"Paddy Common",paddy,common
+"Common Paddy",paddy,common
+"Paddy(Fine/Superfine/Grade A)",paddy,grade_a
+"Paddy Grade A",paddy,grade_a
+"Jowar",jowar,
+"Jowar (Sorghum)",jowar,
+"Sorghum",jowar,
+"Jowar Hybrid",jowar,hybrid
+"Jowar Maldandi",jowar,maldandi
+"Bajra",bajra,
+"Bajra (Pearl Millet/Cumbu)",bajra,
+"Pearl Millet",bajra,
+"Bajra (Pearl Millet)",bajra,
+"Ragi",ragi,
+"Ragi (Finger Millet)",ragi,
+"Ragi (Finger Millet/Naachni)",ragi,
+"Finger Millet",ragi,
+"Maize",maize,
+"Maize (Corn)",maize,
+"Corn",maize,
+"Tur",tur,
+"Tur (Arhar)",tur,
+"Arhar",tur,
+"Arhar (Tur/Red Gram)(Whole)",tur,
+"Pigeon Pea",tur,
+"Red gram/Arhar/Tur(whole)",tur,
+"Moong",moong,
+"Green Gram",moong,
+"Green Gram (Moong)(Whole)",moong,
+"Green Gram (Moong) (Whole)",moong,
+"Urad",urad,
+"Black Gram",urad,
+"Black Gram (Urd Beans)(Whole)",urad,
+"Groundnut",groundnut,
+"Groundnut-in-shell",groundnut,
+"Groundnut (with Shell)",groundnut,
+"Sunflower Seed",sunflower_seed,
+"Sunflower",sunflower_seed,
+"Sunflower Seeds",sunflower_seed,
+"Sunflower/Sunflower Seed",sunflower_seed,
+"Soybean",soybean,
+"Soyabean",soybean,
+"Soybean (Yellow)",soybean,yellow
+"Soyabean (Yellow)",soybean,yellow
+"Soyabean Yellow",soybean,yellow
+"Sesamum",sesamum,
+"Sesame",sesamum,
+"Sesamum (Sesame,Gingelly,Til)",sesamum,
+"Til",sesamum,
+"Nigerseed",nigerseed,
+"Niger Seed",nigerseed,
+"Niger Seed (Ramtil)",nigerseed,
+"Cotton",cotton,
+"Cotton (Kapas)",cotton,
+"Cotton Medium Staple",cotton,medium_staple
+"Cotton Long Staple",cotton,long_staple
+"Wheat",wheat,
+"Barley",barley,
+"Barley (Jau)",barley,
+"Gram",gram,
+"Chana",gram,
+"Bengal Gram (Gram)(Whole)",gram,
+"Bengal Gram",gram,
+"Lentil",lentil,
+"Masur",lentil,
+"Masur (Lentil)",lentil,
+"Lentil (Masur)(Whole)",lentil,
+"Mustard",mustard,
+"Rapeseed",mustard,
+"Rapeseed & Mustard",mustard,
+"Mustard Seed",mustard,
+"Safflower",safflower,
+"Safflower Seed",safflower,
+"Jute",jute,
+"Raw Jute",jute,
+"Raw Jute (TD-3)",jute,td3
+"Copra",copra,
+"Copra (Milling)",copra,milling
+"Copra (Ball)",copra,ball
+"Milling Copra",copra,milling
+"Ball Copra",copra,ball

@@ -1,0 +1,79 @@
+name: Daily tracker data
+
+on:
+  schedule:
+    - cron: '20 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: below-msp-daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ vars.RUN_DAILY_PIPELINE == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    timeout-minutes: 55
+    env:
+      BELOW_MSP_DB: var/mandi.sqlite
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      STATE_HF_REPO: ${{ vars.STATE_HF_REPO }}
+      DATASET_HF_REPO: ${{ vars.DATASET_HF_REPO }}
+      SOURCE_CONTACT: ${{ vars.SOURCE_CONTACT }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e '.[publish]'
+      - name: Restore private checkpoint
+        run: below-msp state-hf pull --repo "$STATE_HF_REPO"
+      - name: Collect, issue and build data snapshot
+        id: collect
+        run: below-msp daily
+        continue-on-error: true
+      - name: Checkpoint source state and warning receipts
+        if: ${{ !cancelled() && hashFiles('var/mandi.sqlite') != '' }}
+        run: below-msp state-hf push --repo "$STATE_HF_REPO"
+      - name: Upload tracker snapshot for the Pages build
+        if: ${{ !cancelled() && hashFiles('public-data/manifest.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracker-data
+          path: public-data/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build the tracker site from the snapshot
+        if: ${{ !cancelled() && hashFiles('public-data/manifest.json') != '' }}
+        run: below-msp site-data --snapshot public-data
+      - uses: actions/setup-node@v5
+        if: ${{ !cancelled() && hashFiles('site/public/data/site.json') != '' }}
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Compile the site
+        if: ${{ !cancelled() && hashFiles('site/public/data/site.json') != '' }}
+        working-directory: site
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v4
+        if: ${{ !cancelled() && hashFiles('site/dist/index.html') != '' }}
+        with:
+          path: site/dist
+      - uses: actions/deploy-pages@v4
+        if: ${{ !cancelled() && hashFiles('site/dist/index.html') != '' }}
+      - name: Publish dataset and timestamped warning receipts
+        if: ${{ !cancelled() && vars.DATASET_HF_REPO != '' && hashFiles('public-data/manifest.json') != '' }}
+        run: below-msp publish-hf --repo "$DATASET_HF_REPO"
+      - name: Surface partial collection failures
+        if: ${{ steps.collect.outcome == 'failure' }}
+        run: exit 1
