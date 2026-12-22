@@ -29,6 +29,7 @@ export function Footer({data}: {data: SiteData}) {
               <li><Out href="https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi">data.gov.in</Out>, the daily price feed</li>
               <li><Out href="https://agmarknet.ceda.ashoka.edu.in/">CEDA Agri Market Data, Ashoka University</Out>, the 2022 to 2025 history</li>
               <li><Out href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2148518">PIB and CACP releases</Out>, MSP by crop and season</li>
+              <li><Out href="https://www.geoboundaries.org/">geoBoundaries</Out>, India district outlines (2021, ODbL 1.0)</li>
             </ul>
           </section>
           <section aria-labelledby="f-refs">

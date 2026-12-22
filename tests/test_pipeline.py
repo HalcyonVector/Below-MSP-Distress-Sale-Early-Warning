@@ -301,3 +301,20 @@ def test_merge_copies_fetches_once(tmp_path):
     assert first["fetch"] == 1 and first["observation"] >= 1
     assert again == {"fetch": 0, "observation": 0, "raw": 0}
     assert len(target.read("price")) == len(source.read("price"))
+
+
+def test_district_match_resolves_renames_and_shared_names():
+    from below_msp.geo import match_districts
+
+    outlines = {"districts": [
+        {"slug": "aurangabad", "c": (330, 280)}, {"slug": "aurangabad", "c": (150, 390)},
+        {"slug": "gaya", "c": (335, 275)}, {"slug": "jalna", "c": (160, 385)}, {"slug": "allahabad", "c": (285, 245)},
+    ]}
+    index, unmatched = match_districts(outlines, [
+        ("bihar", "aurangabad"), ("bihar", "gaya"), ("maharashtra", "chattrapati_sambhajinagar"),
+        ("maharashtra", "jalna"), ("uttar_pradesh", "prayagraj"), ("goa", "nowhere"),
+    ])
+    assert index["bihar/aurangabad"] == 0
+    assert index["maharashtra/chattrapati_sambhajinagar"] == 1
+    assert index["uttar_pradesh/prayagraj"] == 4
+    assert unmatched == ["goa/nowhere"]

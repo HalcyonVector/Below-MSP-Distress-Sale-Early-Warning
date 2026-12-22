@@ -49,7 +49,8 @@ export function History({data}: {data: SiteData}) {
             share sold below MSP.
           </p>
         </div>
-        <figure className="calendar">
+        <div className="rateboard rateboard--register">
+        <figure className="calendar rateboard__slate">
           <div className="chart-scroll" tabIndex={0} aria-label="Season calendar, scrolls sideways on small screens">
           <svg viewBox={`0 0 ${W} ${H}`} role="img"
             aria-label={`Weekly below-MSP share for ${panels.length} district and crop panels. ${panels.map((p) => `${stateName(p.district)} ${cropName(p.crop)}: below MSP on ${p.below_days} of ${p.quote_days} quote days`).join('. ')}.`}
@@ -91,6 +92,7 @@ export function History({data}: {data: SiteData}) {
             <span>Blank weeks had no quote.</span>
           </figcaption>
         </figure>
+        </div>
       </div>
     </section>
   );

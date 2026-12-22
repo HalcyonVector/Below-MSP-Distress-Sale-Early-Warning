@@ -29,7 +29,12 @@ export type HistoryPanel = {state: string; district: string; crop: string; mandi
 export type Coverage = {state: string; district: string; commodity: string; markets: number; market_days: number;
   arrival_matched_days: number};
 
+export type MapDistrict = Totals & {i: number; state: string; names: string[]; mandis: number};
+export type Outlines = {width: number; height: number; source: string; districts: {name: string; d: string}[]};
+
 export type SiteData = {
+  map?: {source: string; districts: MapDistrict[]; unmatched: string[]};
+  outlines?: Outlines;
   generated_at: string;
   live: {
     as_of: string; latest_report_day: string; report_age_days: number; window_days: [string, string];
@@ -62,5 +67,10 @@ export type SiteData = {
 export async function loadSite(): Promise<SiteData> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/site.json`);
   if (!response.ok) throw new Error(`The tracker data did not load (HTTP ${response.status}).`);
-  return response.json();
+  const data: SiteData = await response.json();
+  if (data.map) {
+    const outlines = await fetch(`${import.meta.env.BASE_URL}data/districts.json`);
+    if (outlines.ok) data.outlines = await outlines.json();
+  }
+  return data;
 }

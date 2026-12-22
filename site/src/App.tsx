@@ -1,6 +1,8 @@
 import {useEffect, useState} from 'react';
 import {loadSite, type SiteData} from './lib/data';
 import {Hero} from './sections/Hero';
+import {Yard} from './sections/Yard';
+import {DistrictMap} from './sections/DistrictMap';
 import {StateBoard} from './sections/StateBoard';
 import {Ledger} from './sections/Ledger';
 import {Warnings} from './sections/Warnings';
@@ -17,6 +19,8 @@ function Nav() {
           Below <span className="wordmark__line">MSP</span>
         </a>
         <ul className="nav__links">
+          <li><a href="#floor">Floor</a></li>
+          <li><a href="#map">Map</a></li>
           <li><a href="#where">States</a></li>
           <li><a href="#ledger">Ledger</a></li>
           <li><a href="#warnings">Warnings</a></li>
@@ -60,6 +64,8 @@ export function App() {
       <Nav />
       <Hero data={data} />
       <main id="main" tabIndex={-1}>
+        <Yard data={data} />
+        <DistrictMap data={data} />
         <StateBoard data={data} />
         <Ledger data={data} />
         <Warnings data={data} />

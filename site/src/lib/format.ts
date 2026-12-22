@@ -36,3 +36,11 @@ export function dayRange(a: string, b: string) {
   if (ya === yb && ma === mb) return `${da} to ${DAY_MONTH.format(toDate(b))}`;
   return `${longDate(a)} to ${longDate(b)}`;
 }
+
+/* Crop names as they are chalked on a mandi rate board. */
+const HINDI: Record<string, string> = {
+  paddy: 'धान', wheat: 'गेहूं', maize: 'मक्का', gram: 'चना', mustard: 'सरसों', groundnut: 'मूंगफली',
+  bajra: 'बाजरा', jowar: 'ज्वार', ragi: 'रागी', tur: 'अरहर', moong: 'मूंग', urad: 'उड़द', soybean: 'सोयाबीन',
+  cotton: 'कपास', barley: 'जौ', masur: 'मसूर', sunflower: 'सूरजमुखी', sesamum: 'तिल', jute: 'जूट', copra: 'खोपरा',
+};
+export const cropHindi = (crop: string) => HINDI[crop] ?? null;

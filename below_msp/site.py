@@ -5,6 +5,7 @@ files, the historical archive and the backtest outputs; no figure is typed by ha
 """
 
 import json
+import shutil
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -229,8 +230,28 @@ def model_section(benchmark_path, crossings_path):
     return out
 
 
+def map_section(pairs, outlines_path, out_dir):
+    """District totals keyed to outline indexes; copies the outline file beside site.json."""
+    from .geo import match_districts
+
+    outlines = _read_json(outlines_path)
+    index, unmatched = match_districts(outlines, [(p["state"], p["district"]) for p in pairs])
+    groups = {}
+    for p in pairs:
+        i = index.get(f"{p['state']}/{p['district']}")
+        if i is not None:
+            groups.setdefault(i, []).append(p)
+    districts = []
+    for i, rows in sorted(groups.items()):
+        names = sorted({(r["state"], r["district"]) for r in rows})
+        districts.append({"i": i, "state": names[0][0], "names": [d for _, d in names],
+                          "mandis": len({r["id"] for r in rows}), **_weighted(rows)})
+    shutil.copyfile(outlines_path, Path(out_dir) / "districts.json")
+    return {"source": outlines["source"], "districts": districts, "unmatched": unmatched}
+
+
 def build_site_data(snapshot_root, out, *, schedule, history=None, benchmark=None, crossings=None,
-                    reference=None):
+                    reference=None, outlines=None):
     """Write site.json. Backtest and history summaries come from the given archive and
     backtest files, or from a committed reference file when those are not available (CI)."""
     reference = Path(reference) if reference else None
@@ -249,6 +270,9 @@ def build_site_data(snapshot_root, out, *, schedule, history=None, benchmark=Non
                      "msp": r["msp_inr_qtl"], "starts_on": r["starts_on"], "source_url": r["source_url"]}
                     for r in schedule.rows if r["commodity"] in {"paddy", "wheat", "maize", "gram",
                                                                   "groundnut", "mustard"}]}
+    if outlines and Path(outlines).exists():
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        data["map"] = map_section(data["live"]["pairs"], outlines, Path(out).parent)
     atomic_json(out, data)
     size = Path(out).stat().st_size
     return {"output": str(out), "bytes": size, "pairs": len(data["live"]["pairs"]),

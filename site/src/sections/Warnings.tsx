@@ -1,7 +1,7 @@
 import {useMemo, useState} from 'react';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import type {SiteData, Warning} from '../lib/data';
-import {cropName, int, longDate, one, pct, rupees, stateName} from '../lib/format';
+import {cropName, int, longDate, one, pct, rupees, stateName, shortDate} from '../lib/format';
 
 const TOP = 12;
 
@@ -113,13 +113,21 @@ export function Warnings({data}: {data: SiteData}) {
                 : 'Bars are scaled to the largest current gap. These pairs keep a probability of one under persistence.'}
             </p>
             {receipt && (
-              <div className="receipt small">
-                <span>
-                  Issued {longDate(receipt.issued_on)}, {int(receipt.predictions)} forecasts.{' '}
-                  {skill ? `${int(skill.pending)} at this horizon wait for their outcome, which locks three days after the target day.` : ''}
-                </span>
-                <span className="muted">SHA-256 of the canonical batch, published before any outcome:</span>
-                <span className="hash" translate="no">{receipt.sha256}</span>
+              <div className="slip" translate="no">
+                <div className="slip__head">
+                  <span className="slip__title" translate="yes">Warning receipt</span>
+                  <span className="slip__stamp" translate="yes" aria-hidden="true">Sealed {shortDate(receipt.issued_on)}</span>
+                </div>
+                <dl className="slip__rows">
+                  <div><dt translate="yes">Issued</dt><dd>{longDate(receipt.issued_on)}</dd></div>
+                  <div><dt translate="yes">Forecasts</dt><dd>{int(receipt.predictions)}</dd></div>
+                  <div><dt translate="yes">Training from</dt><dd>{longDate(receipt.training_start)}</dd></div>
+                  {skill && <div><dt translate="yes">Awaiting outcome</dt><dd>{int(skill.pending)}</dd></div>}
+                </dl>
+                <p className="slip__note" translate="yes">
+                  SHA-256 of the canonical batch, published before any outcome. Outcomes lock three days after the target day.
+                </p>
+                <p className="slip__hash">{receipt.sha256}</p>
               </div>
             )}
           </div>

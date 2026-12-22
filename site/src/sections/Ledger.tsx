@@ -93,8 +93,11 @@ export function Ledger({data}: {data: SiteData}) {
 
   return (
     <Theme theme={mandiTheme} mode="light">
-      <section className="band band--slip" id="ledger" aria-labelledby="ledger-title">
+      <section className="band khata-band" id="ledger" aria-labelledby="ledger-title">
         <div className="wrap">
+          <div className="khata">
+          <div className="khata__cover" aria-hidden="true"><span lang="hi">बही खाता</span></div>
+          <div className="khata__page">
           <div className="head">
             <h2 className="h2" id="ledger-title">The mandi ledger, {int(pairs.length)} quotes</h2>
             <p className="body muted">
@@ -127,6 +130,8 @@ export function Ledger({data}: {data: SiteData}) {
               </button>
             </div>
           )}
+          </div>
+          </div>
         </div>
       </section>
     </Theme>

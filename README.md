@@ -8,9 +8,9 @@ Built with Python (pandas, LightGBM, scikit-learn, FastAPI, SQLite) for the data
 
 Live demo: not deployed yet. Once the daily workflow runs on GitHub Pages it will be at halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning.
 
-![The opening auction floor: every mandi quote from 18 and 19 December 2026 dropped as a grain on a price-to-MSP axis, vermilion below the MSP line and gold above it, under the headline 20.9% of mandi grain sold below MSP](docs/screenshots/hero-auction-floor.jpg)
+![The opening rate board: a chalkboard in a wooden frame headed with today's rates, 21% of mandi grain sold below MSP, and paddy, wheat and maize chalked with their MSP, arrival-weighted mandi rate, below-MSP share and a shortfall of 8.83 crore rupees](docs/screenshots/hero-rate-board.jpg)
 
-![The model section: at a 10% daily alert budget the crossing LightGBM model catches 44.9% of new below-MSP drops a week out, against 16.5% for persistence, with a calibration plot beside it](docs/screenshots/model-alert-recall.jpg)
+![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 55% of the gap, nine of them in Uttar Pradesh](docs/screenshots/district-map.jpg)
 
 ---
 
@@ -27,6 +27,7 @@ From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merge
 - **20.9% of matched mandi arrivals sold below MSP** across 1,570 mandi-crop quotes in 1,071 mandis in 19 states. The shortfall against MSP comes to **₹8.83 crore** on **369,895 quintals** sold below it. Every eligible quote on those days had a matched arrival quantity (100% match rate).
 - **Paddy carries almost all of it.** 28.9% of paddy arrivals were below MSP, worth ₹8.13 crore of the gap. Wheat was 18.3% (₹0.36 crore) and maize 7.0% (₹0.34 crore).
 - **Uttar Pradesh is the centre of the gap.** 44.4% of UP's matched arrivals were below MSP, ₹6.67 crore in all, and UP paddy alone holds 71% of the national shortfall.
+- **The gap is concentrated in a few districts.** Of 317 districts that sent quotes, ten hold 55% of the shortfall, and nine of those ten are in Uttar Pradesh. Bahraich (₹0.90 crore, 99% of arrivals below MSP) and Raebareli (₹0.86 crore) lead.
 - **Many quotes sit just above the line.** 77 paddy quotes were within 1% above MSP, which is the population the warning model watches most closely.
 - **Crossings are rare, so the warnings are modest.** Of 1,235 mandi-crop quotes at or above MSP, the 7-day model expects about 13 to cross below it by 29 December 2026. The highest single probability is 11.8% (Budhar APMC, wheat).
 - **The crossing model beats persistence where it matters.** In rolling-season backtests on the CEDA archive (2022-04-01 to 2025-09-30), when only 10% of eligible quotes can be flagged each day, crossing LightGBM catches **44.9%** of new 7-day drops below MSP against **16.5%** for persistence. At 14 days the crossing blend catches 44.5% against 16.8%.
@@ -52,8 +53,10 @@ From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merge
 
 ### Tracker page
 
-- An auction-floor dot plot of every latest quote on a price-to-MSP axis, with a pointer readout for any grain.
-- A state board of the 12 states with the most arrivals, a searchable and filterable mandi ledger, the 7- and 14-day warning lists with their receipt, a weekly history calendar for each CEDA panel, and the model's recall and calibration charts.
+- The look comes from the mandi yard. A chalk rate board in a wooden frame shows each crop's MSP, mandi rate and below-MSP share in Hindi and English. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
+- A district survey map of the below-MSP share, with the ten districts that hold most of the gap.
+- A state board drawn as rows of jute sacks (one sack per fixed quantity, vermilion for sold below MSP), the mandi ledger set as a bahi-khata, the warning receipt as a weighbridge slip, and the history calendar as a chalk register.
+- The 12 states with the most arrivals, a searchable and filterable mandi ledger, the 7- and 14-day warning lists with their receipt, a weekly history calendar for each CEDA panel, and the model's recall and calibration charts.
 - Animations: grains pour onto the floor on load (ordered by distance from the MSP line), the warning list rises in on each toggle, and the recall bars tween when the horizon changes. All are switched off under reduced motion.
 
 ---
@@ -68,6 +71,7 @@ From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merge
 | [PIB MSP releases](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2148518) and [CACP](https://cacp.da.gov.in/) | The bundled MSP schedule for 22 crops from the 2021 season, with variant rates and source URLs |
 | [IMD district rainfall](https://nwdp.nwic.gov.in/dataset/rainfall-daily-imd/resource/8752174f-1d17-4aaf-8058-2eb396f50157) | Daily actual and normal district rainfall for the anomaly features |
 | [FCI procurement reports](https://fci.gov.in/statistical-data/wheat) | Procurement pace, imported as CSV with publication dates |
+| [geoBoundaries](https://www.geoboundaries.org/) | India district outlines (gbOpen IND ADM2, 2021, ODbL 1.0) for the map. Districts created since 2021 are drawn inside the district they were carved from |
 
 **Cleaning and joining.** Raw fetches are stored with content hashes, URLs, fetch times and licence notes. Market names are normalised to `state/district/market` (with an optional verified concordance for cross-source names). Units are converted to ₹ per quintal and quintals. A CEDA commodity-level arrival is paired with a price only when that day has one compatible price stratum. The share is below-MSP matched quintals divided by eligible matched quintals, and the shortfall is the sum of positive per-quintal gaps times matched arrivals, divided by 10 million for ₹ crore. A missing denominator gives null rather than zero.
 
@@ -78,7 +82,7 @@ From the seeded archive (Agmarknet live reports for 18 to 19 December 2026 merge
 - **Analysis and models:** Python 3.12, pandas, PyArrow, LightGBM, scikit-learn
 - **Storage and API:** SQLite archive, FastAPI and Uvicorn for a read-only snapshot API
 - **Publishing:** Hugging Face Hub for the dataset and receipt commits, GitHub Actions for the daily run, GitHub Pages for the site
-- **Tracker page:** React 19, TypeScript, Vite, Astryx components and theme, inline SVG charts, Khand and Public Sans
+- **Tracker page:** React 19, TypeScript, Vite, Astryx components and theme, inline SVG charts and map, Khand, Kalam and Public Sans
 
 ---
 
@@ -128,7 +132,7 @@ below-msp site-data --snapshot public-data
 cd site; npm install; npm run dev
 ```
 
-`site-data` reads the committed model and history summary in `site/reference/model.json`. Pass `--history-db`, `--benchmark` and `--crossings` to rebuild that summary from your own archive and backtests. Verify a receipt with `below-msp verify-warning public-data/snapshots/<snapshot>/receipts/<issue-date>.json --sha256 <published-sha>`, and serve the snapshot API with `below-msp serve` (OpenAPI at `/docs`).
+`site-data` reads the committed model and history summary in `site/reference/model.json` and the district outlines in `site/reference/districts.json`. To rebuild the outlines, download `geoBoundaries-IND-ADM2_simplified.geojson` from geoBoundaries and run `below-msp site-map <file>`. Pass `--history-db`, `--benchmark` and `--crossings` to rebuild that summary from your own archive and backtests. Verify a receipt with `below-msp verify-warning public-data/snapshots/<snapshot>/receipts/<issue-date>.json --sha256 <published-sha>`, and serve the snapshot API with `below-msp serve` (OpenAPI at `/docs`).
 
 ---
 
@@ -147,11 +151,12 @@ below_msp/            Python package
   publish.py          Snapshot export with a manifest of hashes
   report.py           Markdown benchmark comparison
   site.py             Compact data for the tracker page
+  geo.py              District outlines and name matching for the map
   api.py, state.py, cli.py
   reference/          MSP schedule CSV
 site/                 Tracker page (React, Astryx)
-  src/sections/       Hero, StateBoard, Ledger, Warnings, History, Model, Method, Footer
-  reference/model.json  Committed backtest and history summary
+  src/sections/       Hero, Yard, DistrictMap, StateBoard, Ledger, Warnings, History, Model, Method, Footer
+  reference/          Committed backtest summary (model.json) and district outlines (districts.json)
 tests/                pytest suite
 docs/screenshots/     README screenshots
 .github/workflows/    Daily collection, warning issue and Pages build
@@ -166,13 +171,13 @@ docs/screenshots/     README screenshots
 3. **Warn.** Features are built only from data published before the issue date. The live models train on all matured outcomes, score today's quotes, and the batch is frozen as canonical JSON with a SHA-256 receipt. Outcomes are locked after three grace days.
 4. **Export.** An immutable snapshot (JSON and Parquet with a manifest of hashes) is written before the current manifest is replaced. `site-data` reduces it to one compact JSON file for the page.
 5. **Daily run.** A GitHub Actions job restores the archive from a private Hugging Face checkpoint, collects recent days, issues warnings, checkpoints the archive, builds the page and deploys it to GitHub Pages. It is gated by the `RUN_DAILY_PIPELINE` repository variable and needs `STATE_HF_REPO`, `HF_TOKEN` and `SOURCE_CONTACT` set. Each run takes a few minutes, which fits a public repository's Actions allowance.
-6. **Page.** A static Vite build that loads `data/site.json`. The board-green Astryx theme, the Khand display face and the vermilion and grain-gold palette come from the mandi rate boards the data describes.
+6. **Page.** A static Vite build that loads `data/site.json`. Its materials come from the mandi itself: the slate and wooden frame of a rate board, blue tarpaulins, jute sacks, a bahi-khata and a weighbridge slip, with vermilion always meaning below MSP and grain gold at or above it.
 
 ---
 
 ## Testing or Validation
 
-- `python -m pytest` runs 14 tests: arrival weighting and MSP grade matching, repeated-quote screening, single use of CEDA aggregate quantities, source pagination and resumable backfills, feature availability cut-offs, benchmark label cut-offs, crossing alert budgets and fallbacks, snapshot receipts with fixed outcomes, and the archive merge.
+- `python -m pytest` runs 15 tests: arrival weighting and MSP grade matching, repeated-quote screening, single use of CEDA aggregate quantities, source pagination and resumable backfills, feature availability cut-offs, benchmark label cut-offs, crossing alert budgets and fallbacks, snapshot receipts with fixed outcomes, the archive merge, and district matching for renamed and shared district names.
 - Model quality is validated by rolling-season backtests that train only on outcomes available before each test season, with the persistence baseline scored on the same cases.
 - The page was checked with `tsc`, a production build, `astryx doctor`, the Hallmark slop linter, the Web Interface Guidelines and an unslop pass, and in the browser at 1280 px and 375 px widths with no horizontal overflow.
 
@@ -193,7 +198,7 @@ docs/screenshots/     README screenshots
 ## Suggested Future Features
 
 - Live receipt scoring on the page once enough warning outcomes have matured, with a running recall and calibration against the backtest.
-- A district map of the below-MSP share, with separate treatments for missing quotes, missing quantities and flagged reports.
+- Separate map treatments for missing quantities and flagged reports, and current district boundaries once a newer open release exists.
 - A season-to-date view that accumulates the shortfall as the daily run collects more days.
 - Automatic collection of procurement centre openings and state harvest calendars.
 - A graph model over neighbouring mandis in the live list (the `benchmark --graph` experiment exists but is not deployed).

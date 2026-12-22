@@ -127,6 +127,11 @@ def parser():
     site.add_argument("--out", type=Path, default=Path("site/public/data/site.json"))
     site.add_argument("--reference", type=Path, default=Path("site/reference/model.json"),
                       help="Committed history and backtest summary, written when sources are given")
+    site.add_argument("--outlines", type=Path, default=Path("site/reference/districts.json"),
+                      help="Committed district outlines (see site-map)")
+    site_map = commands.add_parser("site-map", help="Build district outlines from the geoBoundaries IND ADM2 GeoJSON")
+    site_map.add_argument("geojson", type=Path)
+    site_map.add_argument("--out", type=Path, default=Path("site/reference/districts.json"))
     return cli
 
 
@@ -194,7 +199,12 @@ def run(args):
         return build_site_data(args.snapshot, args.out, schedule=schedule,
                                history=Store(args.history_db) if args.history_db else None,
                                benchmark=args.benchmark, crossings=args.crossings,
-                               reference=args.reference)
+                               reference=args.reference, outlines=args.outlines)
+    if args.command == "site-map":
+        from .geo import build_district_map
+
+        result = build_district_map(args.geojson, args.out)
+        return {"output": str(args.out), "districts": len(result["districts"])}
     if args.command == "ingest":
         return import_data(store, args.source, path=args.file, url=args.url, citation=args.citation,
                            license_name=args.license, arrival_unit=args.arrival_unit,
