@@ -16,7 +16,7 @@ export function Footer({data}: {data: SiteData}) {
           <section aria-labelledby="f-about">
             <h2 id="f-about">About</h2>
             <p>
-              Measures how much mandi grain sells below the Minimum Support Price and warns 7 and 14 days ahead
+              Measures how much mandi produce sells below the Minimum Support Price and warns 7 and 14 days ahead
               which mandis may follow. Estimates from reported quotes, not a count of every sale, and not advice.
             </p>
             <p>Snapshot {data.live.snapshot}, built {longDate(data.generated_at)}.</p>

@@ -1,16 +1,16 @@
 # Below MSP: Where India's Mandis Pay Farmers Less Than the Support Price
 
-How much grain is sold below India's Minimum Support Price, where, and which mandis are about to slip under it? This project joins daily mandi price and arrival reports from Agmarknet, data.gov.in and Ashoka CEDA with the official MSP schedule for all 22 mandated crops, screens out stale and repeated quotes, and measures the arrival-weighted share of grain sold below MSP and the rupee shortfall it costs farmers. On top of that tracker sit 7- and 14-day warnings: LightGBM models trained on rolling seasons rank the mandis whose quotes are at or above MSP today by their chance of crossing below it, and each day's warning list is frozen with a SHA-256 receipt so it can be scored honestly once the target day arrives.
+How much farm produce is sold below India's Minimum Support Price, where, and which mandis are about to slip under it? This project joins daily mandi price and arrival reports from Agmarknet, data.gov.in and Ashoka CEDA with the official MSP schedule for all 22 mandated crops, screens out stale and repeated quotes, and measures the arrival-weighted share of grain sold below MSP and the rupee shortfall it costs farmers. On top of that tracker sit 7- and 14-day warnings: LightGBM models trained on rolling seasons rank the mandis whose quotes are at or above MSP today by their chance of crossing below it, and each day's warning list is frozen with a SHA-256 receipt so it can be scored honestly once the target day arrives.
 
 Built with Python (pandas, LightGBM, scikit-learn, FastAPI, SQLite) for the data and models, and React 19 with Astryx and hand-drawn SVG charts for the tracker page.
 
-> **What it's for:** see, on the latest report days, how much of India's mandi grain changed hands below the price the government promises, who carries that gap, and which mandis the models expect to fall below it next week, with the evidence to check whether those warnings were any good.
+> **What it's for:** see, on the latest report days, how much of India's mandi produce changed hands below the price the government promises, who carries that gap, and which mandis the models expect to fall below it next week, with the evidence to check whether those warnings were any good.
 
 Live demo: [halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning](https://halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning/)
 
-![The opening rate board: a chalkboard in a wooden frame with the headline 13% of mandi grain sold below MSP, and paddy, maize and wheat chalked with their MSP, arrival-weighted mandi rate, below-MSP share and a shortfall of 6.48 crore rupees](docs/screenshots/hero-rate-board.jpg)
+![The opening rate board: a chalkboard in a wooden frame with the headline 17% of mandi produce sold below MSP, and the five crops with the largest gap (paddy, groundnut, ragi, bajra and urad) chalked with their MSP, arrival-weighted mandi rate and below-MSP share, above a total shortfall of 15.72 crore rupees](docs/screenshots/hero-rate-board.jpg)
 
-![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 51% of the gap, six of them in Uttar Pradesh](docs/screenshots/district-map.jpg)
+![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 28% of the gap, four of them in Madhya Pradesh](docs/screenshots/district-map.jpg)
 
 ---
 
@@ -22,14 +22,14 @@ This is an independent learning project, not an official statistic or a trading 
 
 ## Findings
 
-From the seeded archive (Agmarknet live reports for 18 to 22 December 2026 merged with the CEDA historical backfill). Each mandi and crop counts once, at its latest quote in that window:
+From the live Agmarknet reports for 18 to 22 December 2026, kept in the daily archive. Each mandi and crop counts once, at its latest quote in that window:
 
-- **13.2% of matched mandi arrivals sold below MSP** across 1,859 mandi-crop quotes in 1,238 mandis in 20 states. The shortfall against MSP comes to **₹6.48 crore** on **374,470 quintals** sold below it. All but one eligible quote had a matched arrival quantity.
-- **Paddy carries most of the rupee gap.** 14.0% of paddy arrivals were below MSP, worth ₹5.12 crore. Wheat had the highest share below (19.6%) but a smaller gap (₹0.45 crore), and maize was 8.5% (₹0.92 crore). The arrival-weighted median paddy quote sat exactly at MSP (₹2,441).
-- **Uttar Pradesh is the centre of the gap.** 41.6% of UP's matched arrivals were below MSP, ₹3.53 crore in all, and UP paddy alone holds 47% of the national shortfall.
-- **The gap is concentrated in a few districts.** Of 334 districts that sent quotes, ten hold 51% of the shortfall and six of those are in Uttar Pradesh. Bahraich (₹0.69 crore, 98% of arrivals below MSP), Jabalpur (₹0.60 crore) and Nowarangpur in Odisha (₹0.43 crore) lead.
-- **Many quotes sit just above the line.** 110 paddy quotes were within 1% above MSP, which is the population the warning model watches most closely.
-- **Crossings are rare, so the warnings are modest.** In the list issued on 22 December 2026, of 1,235 mandi-crop quotes at or above MSP, the 7-day model expects about 13 to cross below it by 29 December 2026. The highest single probability is 11.8% (Budhar APMC, wheat).
+- **16.6% of matched mandi arrivals sold below MSP** across 3,682 mandi-crop quotes for 17 MSP crops in 1,492 mandis in 23 states. The shortfall against MSP comes to **₹15.72 crore** on **529,227 quintals** sold below it. All but three quotes had a matched arrival quantity.
+- **Paddy carries the largest rupee gap, but other crops are far worse off.** 13.8% of paddy arrivals were below MSP, worth ₹5.15 crore, and its arrival-weighted median quote sat exactly at MSP (₹2,441). Groundnut (79% below, ₹3.40 crore), bajra (82%, ₹1.39 crore), urad (77%, ₹1.04 crore) and moong (85%, ₹0.80 crore) sold mostly under the line, and almost every quintal of ragi did (99.8%, ₹1.62 crore).
+- **The gap has a few centres.** Uttar Pradesh paddy alone is ₹3.06 crore, with 43% of its arrivals below MSP. Karnataka ragi (₹1.57 crore, all of it below) and Gujarat groundnut (₹1.35 crore, 82% below) come next.
+- **The gap is spread across districts.** Of 362 districts that sent quotes, the ten largest hold 28% of the shortfall, four of them in Madhya Pradesh. Bahraich in Uttar Pradesh (₹0.69 crore, 95% of arrivals below MSP), Bellary and Vijayanagara in Karnataka (₹0.63 crore) and Jabalpur (₹0.62 crore) lead.
+- **Many quotes sit just above the line.** 241 quotes were within 1% above MSP, which is the population the warning model watches most closely.
+- **Crossings are rare, so the warnings are modest.** The models cover paddy, wheat and maize, the crops with enough history. In the list issued on 22 December 2026, of 1,235 such quotes at or above MSP, the 7-day model expects about 13 to cross below it by 29 December 2026. The highest single probability is 11.8% (Budhar APMC, wheat).
 - **The crossing model beats persistence where it matters.** In rolling-season backtests on the CEDA archive (2022-04-01 to 2025-09-30), when only 10% of eligible quotes can be flagged each day, crossing LightGBM catches **44.9%** of new 7-day drops below MSP against **16.5%** for persistence. At 14 days the crossing blend catches 44.5% against 16.8%.
 - **Persistence is still hard to beat on calibration.** On the general benchmark at 7 days LightGBM ranks best (AUROC 0.880), but persistence keeps the lowest Brier score (0.095) and the lowest gap error (MAE ₹70.65 per quintal), so the live list uses persistence for quotes already below MSP.
 - **Some mandis are chronically below.** Across 7,067 quote days in six CEDA history panels, Bhopal gram sat below MSP on 63% of the days it reported.
@@ -53,7 +53,7 @@ From the seeded archive (Agmarknet live reports for 18 to 22 December 2026 merge
 
 ### Tracker page
 
-- The look comes from the mandi yard. A chalk rate board in a wooden frame shows each crop's MSP, mandi rate and below-MSP share. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
+- The look comes from the mandi yard. A chalk rate board in a wooden frame shows the MSP, mandi rate and below-MSP share of the five crops with the largest gap, with the rest summed in one line. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
 - A district survey map of the below-MSP share, with the ten districts that hold most of the gap.
 - A state board drawn as rows of jute sacks (one sack per fixed quantity, vermilion for sold below MSP), the mandi ledger set as a bahi-khata, the warning receipt as a weighbridge slip, and the history calendar as a chalk register.
 - The 12 states with the most arrivals, a searchable and filterable mandi ledger, the 7- and 14-day warning lists with their receipt, a weekly history calendar for each CEDA panel, and the model's recall and calibration charts.

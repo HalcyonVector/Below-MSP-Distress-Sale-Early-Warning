@@ -13,14 +13,20 @@ function boardRate(pairs: Pair[]) {
   return null;
 }
 
+/* The board chalks up the crops with the largest shortfall; the rest are summed in one line. */
+const BOARD_ROWS = 5;
+
 export function Hero({data}: {data: SiteData}) {
   const live = data.live;
   const share = live.headline.share ?? 0;
   const [first, last] = live.window_days;
-  const rows = live.crops.map((c) => {
+  const ranked = [...live.crops].sort((a, b) => (b.shortfall_crore ?? 0) - (a.shortfall_crore ?? 0));
+  const rows = ranked.slice(0, BOARD_ROWS).map((c) => {
     const pairs = live.pairs.filter((p) => p.crop === c.crop);
     return {...c, msp: pairs[0]?.msp ?? null, rate: boardRate(pairs)};
   });
+  const rest = ranked.slice(BOARD_ROWS);
+  const restGap = rest.reduce((s, c) => s + (c.shortfall_crore ?? 0), 0);
 
   return (
     <header className="hero" id="top">
@@ -30,7 +36,7 @@ export function Hero({data}: {data: SiteData}) {
             <p className="rateboard__sign">Mandi rates, {dayRange(first, last)}</p>
             <div className="rateboard__grid">
               <div className="rateboard__head">
-                <h1 className="display">{Math.round(share * 100)}% of mandi grain sold below MSP</h1>
+                <h1 className="display">{Math.round(share * 100)}% of mandi produce sold below MSP</h1>
                 <p className="lede chalk-muted">
                   Arrival-weighted quotes from {int(live.mandis)} mandis in {live.states} states, set against the
                   price the government promises.
@@ -71,6 +77,12 @@ export function Hero({data}: {data: SiteData}) {
                         </tr>
                       );
                     })}
+                    {rest.length > 0 && (
+                      <tr className="rates__rest">
+                        <th scope="row">{rest.length} more crops</th>
+                        <td colSpan={3} className="num">{crore(restGap)}</td>
+                      </tr>
+                    )}
                   </tbody>
                   <tfoot>
                     <tr>
