@@ -21,6 +21,7 @@ export function Footer({data}: {data: SiteData}) {
             </p>
             <p>Snapshot {data.live.snapshot}, built {longDate(data.generated_at)}.</p>
             <Out href={REPO}>Source code and method</Out>
+            <p><Out href="https://huggingface.co/datasets/Sagnik606/below-msp-distress-sale">Public dataset and warning receipts</Out></p>
           </section>
           <section aria-labelledby="f-data">
             <h2 id="f-data">Data</h2>
