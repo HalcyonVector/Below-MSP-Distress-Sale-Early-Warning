@@ -1,41 +1,22 @@
 name: Publish tracker page
 
+# A change to the site starts the daily pipeline, which restores the archive,
+# rebuilds the page from fresh data and deploys it to GitHub Pages.
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
-  workflow_dispatch:
+    paths: ['site/**', 'below_msp/**', '.github/workflows/pages.yml']
 
 permissions:
+  actions: write
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  deploy:
+  dispatch:
+    if: ${{ vars.RUN_DAILY_PIPELINE == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - name: Use the committed page data and district outlines
-        run: cp site/reference/districts.json site/public/data/districts.json
-      - name: Compile the site
-        working-directory: site
-        run: npm ci && npm run build
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site/dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: gh workflow run daily.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
