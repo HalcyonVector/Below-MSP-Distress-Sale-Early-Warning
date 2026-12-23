@@ -248,7 +248,8 @@ body {
 .sack--below { fill: url(#jute-red); stroke: var(--mandi-khata-deep); }
 .sack__stitch { stroke: var(--mandi-chalk); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.55; vector-effect: non-scaling-stroke; }
 .board__shortfall { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500; line-height: 1; }
-.board-wrap { overflow-x: auto; }
+/* Positioned, so the hidden labels in its cells scroll with it and do not widen the page. */
+.board-wrap { position: relative; overflow-x: auto; }
 
 /* Ledger: a bahi-khata, red cloth cover, ruled pages, a double red margin */
 .khata { border-radius: 4px; overflow: clip; box-shadow: 0 24px 48px -24px var(--mandi-shadow); }
