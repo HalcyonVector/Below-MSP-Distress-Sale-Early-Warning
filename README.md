@@ -10,7 +10,7 @@ Live demo: [halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning](https
 
 ![The opening rate board: a chalkboard in a wooden frame hung on a limewashed wall with the headline 17% of mandi produce sold below MSP, and the five crops with the largest gap (paddy, groundnut, ragi, bajra and urad) chalked with their MSP, arrival-weighted mandi rate and below-MSP share, above a total shortfall of 15.72 crore rupees](docs/screenshots/hero-rate-board.jpg)
 
-![The district survey map, taped to the limewashed wall: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 28% of the gap, four of them in Madhya Pradesh](docs/screenshots/district-map.jpg)
+![The 7-day warnings painted on a mustard mandi notice board with a maroon border: the headline that about 13 of 1,235 mandi quotes could slip below MSP by 29 December 2026, beside the mandis with the highest crossing probabilities, led by Budhar APMC wheat at 11.8%](docs/screenshots/warning-notice-board.jpg)
 
 ---
 
