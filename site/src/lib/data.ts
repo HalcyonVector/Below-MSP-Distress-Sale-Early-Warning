@@ -1,7 +1,7 @@
 export type Pair = {
   id: string; name: string; state: string; district: string; crop: string; day: string;
-  modal: number; msp: number; ratio: number; gap: number; arrivals: number | null;
-  grade: string; variant: string; weighted_modal: boolean;
+  modal: number; msp: number; ratio: number; arrivals: number | null;
+  grade: string; weighted_modal: boolean;
 };
 export type Totals = {
   pairs: number; matched_pairs: number; arrivals_qtl: number | null; below_arrivals_qtl: number | null;
@@ -9,8 +9,8 @@ export type Totals = {
 };
 export type Warning = {
   id: string; name: string; state: string; district: string; crop: string; horizon: number;
-  target: string; msp: number; p: number; gap: number; below_now: boolean; gap_now: number;
-  model: string; training_rows: number; last_report: string;
+  target: string; msp: number; p: number; below_now: boolean; gap_now: number;
+  training_rows: number;
 };
 export type Calibration = {lower: number; upper: number; count: number; p: number; observed: number};
 export type GeneralMetric = {
@@ -34,7 +34,8 @@ export type Outlines = {width: number; height: number; source: string; districts
 
 export type SiteData = {
   map?: {source: string; districts: MapDistrict[]; unmatched: string[]};
-  outlines?: Outlines;
+  /** The size of the map sheet, known before its outlines arrive. */
+  outlines?: Pick<Outlines, 'width' | 'height'>;
   generated_at: string;
   live: {
     as_of: string; latest_report_day: string; report_age_days: number; window_days: [string, string];
@@ -64,13 +65,30 @@ export type SiteData = {
   };
 };
 
-export async function loadSite(): Promise<SiteData> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/site.json`);
-  if (!response.ok) throw new Error(`The tracker data did not load (HTTP ${response.status}).`);
-  const data: SiteData = await response.json();
-  if (data.map) {
-    const outlines = await fetch(`${import.meta.env.BASE_URL}data/districts.json`);
-    if (outlines.ok) data.outlines = await outlines.json();
-  }
-  return data;
+/** Leaves out fields the page never reads. */
+const without = <Row extends object>(row: Row, ...names: string[]) =>
+  Object.fromEntries(Object.entries(row).filter(([name]) => !names.includes(name))) as Row;
+
+/** What the page reads from site.json, which also holds fields for other uses. The outlines load later, so only their size is kept. */
+export function forPage(site: SiteData, outlines: Outlines | null): SiteData {
+  const {live, model} = site;
+  return {
+    generated_at: site.generated_at,
+    map: site.map,
+    outlines: outlines ? {width: outlines.width, height: outlines.height} : undefined,
+    live: {
+      ...without(live, 'crop_state_daily'),
+      pairs: live.pairs.map((pair) => without(pair, 'gap', 'variant')),
+      warnings: live.warnings.map((warning) => without(warning, 'gap', 'model', 'last_report')),
+    },
+    history: site.history,
+    model: {general: model.general, crossings: model.crossings, coverage: model.coverage, lag_days: model.lag_days,
+      window: model.window, context_counts: model.context_counts},
+  };
+}
+
+export async function loadOutlines(): Promise<Outlines> {
+  const response = await fetch(`${import.meta.env.BASE_URL}data/districts.json`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
 }

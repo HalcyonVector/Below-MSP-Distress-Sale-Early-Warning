@@ -125,7 +125,7 @@ Seed a live archive with history, so the crossing models have training cases fro
 below-msp --db var/live.sqlite merge var/ceda-expanded.sqlite
 ```
 
-Build the page data and run the tracker page:
+Build the page data and run the tracker page. After editing `mandiTheme.ts`, rebuild the theme with `npx astryx theme build src/themes/mandi/mandiTheme.ts`:
 
 ```powershell
 below-msp site-data --snapshot public-data
@@ -156,6 +156,8 @@ below_msp/            Python package
   reference/          MSP schedule CSV
 site/                 Tracker page (React, Astryx)
   src/sections/       Hero, Yard, DistrictMap, StateBoard, Ledger, Warnings, History, Model, Method, Footer
+  src/themes/mandi/   Theme source and its built files
+  prerender.js        Writes the page's text and charts into the built page
   reference/          Committed backtest summary (model.json) and district outlines (districts.json)
 tests/                pytest suite
 docs/screenshots/     README screenshots
@@ -171,7 +173,7 @@ docs/screenshots/     README screenshots
 3. **Warn.** Features are built only from data published before the issue date. The live models train on all matured outcomes, score today's quotes, and the batch is frozen as canonical JSON with a SHA-256 receipt. Outcomes are locked after three grace days.
 4. **Export.** An immutable snapshot (JSON and Parquet with a manifest of hashes) is written before the current manifest is replaced. `site-data` reduces it to one compact JSON file for the page.
 5. **Daily run.** A GitHub Actions job restores the archive from a private Hugging Face checkpoint, collects recent days, issues warnings, checkpoints the archive, builds the page and deploys it to GitHub Pages. It is gated by the `RUN_DAILY_PIPELINE` repository variable and needs `STATE_HF_REPO`, `HF_TOKEN` and `SOURCE_CONTACT` set. With `DATASET_HF_REPO` set, it also publishes the processed tables and every warning receipt to the public [Sagnik606/below-msp-distress-sale](https://huggingface.co/datasets/Sagnik606/below-msp-distress-sale) dataset, whose commit history timestamps each receipt independently. Each run takes a few minutes, which fits a public repository's Actions allowance.
-6. **Page.** A static Vite build that loads `data/site.json`. A push that changes the site or the package starts the same daily pipeline, so the page is always built from fresh data. Its materials come from the mandi itself: the slate and wooden frame of a rate board, blue tarpaulins, jute sacks, a bahi-khata and a weighbridge slip, with vermilion always meaning below MSP and grain gold at or above it.
+6. **Page.** A static Vite build. It writes the text, the charts and the data they use from `site.json` into the page itself, so everything can be read before any script runs. Only the district outlines load afterwards. A push that changes the site or the package starts the same daily pipeline, so the page is always built from fresh data. Its materials come from the mandi itself: the slate and wooden frame of a rate board, blue tarpaulins, jute sacks, a bahi-khata and a weighbridge slip, with vermilion always meaning below MSP and grain gold at or above it.
 
 ---
 

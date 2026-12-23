@@ -4,7 +4,8 @@ import {Table, proportional} from '@astryxdesign/core/Table';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Selector} from '@astryxdesign/core/Selector';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
-import {mandiTheme} from '../theme';
+import {mandiBoardTheme} from '../themes/mandi/mandi-board.js';
+import {inAddress} from '../lib/address';
 import type {Pair, SiteData} from '../lib/data';
 import {cropName, int, pct, rupees, shortDate, stateName} from '../lib/format';
 
@@ -29,10 +30,9 @@ type Sort = 'gap' | 'arrivals' | 'name';
 
 export function Ledger({data}: {data: SiteData}) {
   const pairs = data.live.pairs;
-  const initial = new URLSearchParams(window.location.search);
-  const [crop, setCrop] = useState(initial.get('crop') ?? 'all');
-  const [state, setState] = useState<string | null>(initial.get('state'));
-  const [query, setQuery] = useState(initial.get('q') ?? '');
+  const [crop, setCrop] = useState(inAddress('crop') ?? 'all');
+  const [state, setState] = useState<string | null>(() => inAddress('state'));
+  const [query, setQuery] = useState(inAddress('q') ?? '');
   const [sort, setSort] = useState<Sort>('gap');
   const [shown, setShown] = useState(PAGE);
   const deferredQuery = useDeferredValue(query);
@@ -92,7 +92,7 @@ export function Ledger({data}: {data: SiteData}) {
   ];
 
   return (
-    <Theme theme={mandiTheme} mode="light">
+    <Theme theme={mandiBoardTheme} mode="light">
       <section className="band" id="ledger" aria-labelledby="ledger-title">
         <div className="wrap">
           <div className="khata">

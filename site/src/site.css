@@ -452,7 +452,6 @@ body {
 }
 
 /* Loading and errors */
-.status { padding-block: var(--space-4xl); }
 
 .skip {
   position: absolute; left: var(--space-md); top: var(--space-xs); z-index: 400; transform: translateY(-200%);

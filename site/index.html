@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- The page is a dark board at the top. Stated here so it is styled before the theme script runs. -->
+<html lang="en" data-theme="dark" data-astryx-theme="mandi-board" data-astryx-scheme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +13,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://api.fontshare.com/v2/css?f[]=khand@500,700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="%BASE_URL%data/districts.json" as="fetch" crossorigin />
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p>Below MSP tracks the share of mandi arrivals sold under the Minimum Support Price, estimates the rupee shortfall, and publishes 7 and 14 day warnings. The interactive page needs JavaScript; the data files are in data/site.json.</p>
+      <p>The district map, the ledger filters and the 14 day warnings need JavaScript. The data files are in data/site.json.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

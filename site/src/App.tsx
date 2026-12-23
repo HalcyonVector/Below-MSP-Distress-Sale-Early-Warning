@@ -1,5 +1,4 @@
-import {useEffect, useState} from 'react';
-import {loadSite, type SiteData} from './lib/data';
+import type {SiteData} from './lib/data';
 import {Hero} from './sections/Hero';
 import {Yard} from './sections/Yard';
 import {DistrictMap} from './sections/DistrictMap';
@@ -33,31 +32,7 @@ function Nav() {
   );
 }
 
-export function App() {
-  const [data, setData] = useState<SiteData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
-    loadSite().then(setData, (e: Error) => setError(e.message));
-  }, []);
-  useEffect(() => {
-    if (data && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, [data]);
-
-  if (error) {
-    return (
-      <main className="wrap status">
-        <h1 className="h2">The tracker data did not load</h1>
-        <p className="body">{error} Reload the page; if it persists, the daily build may not have published yet.</p>
-      </main>
-    );
-  }
-  if (!data) {
-    return (
-      <main className="wrap status" aria-busy="true">
-        <p className="body muted">Weighing the latest mandi quotes…</p>
-      </main>
-    );
-  }
+export function App({data}: {data: SiteData}) {
   return (
     <>
       <a className="skip" href="#main">Skip to the data</a>

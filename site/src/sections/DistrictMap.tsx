@@ -1,5 +1,5 @@
-import {useMemo, useState} from 'react';
-import type {MapDistrict, SiteData} from '../lib/data';
+import {useEffect, useMemo, useState} from 'react';
+import {loadOutlines, type MapDistrict, type Outlines, type SiteData} from '../lib/data';
 import {crore, int, pct, stateName, titleCase} from '../lib/format';
 
 const STEPS = [0.1, 0.25, 0.5, 0.75];
@@ -12,13 +12,18 @@ const shade = (share: number | null) => {
 const label = (d: MapDistrict) => `${d.names.map(titleCase).join(' and ')}, ${stateName(d.state)}`;
 
 export function DistrictMap({data}: {data: SiteData}) {
-  const outlines = data.outlines;
+  const sheet = data.outlines;
   const map = data.map;
   const [active, setActive] = useState<MapDistrict | null>(null);
+  const [districts, setDistricts] = useState<Outlines['districts']>([]);
+  const [hasFailed, setHasFailed] = useState(false);
+  useEffect(() => {
+    loadOutlines().then((outlines) => setDistricts(outlines.districts), () => setHasFailed(true));
+  }, []);
   const byIndex = useMemo(() => new Map((map?.districts ?? []).map((d) => [d.i, d])), [map]);
   const ranked = useMemo(() => [...(map?.districts ?? [])]
     .sort((a, b) => (b.shortfall_crore ?? 0) - (a.shortfall_crore ?? 0)).slice(0, 10), [map]);
-  if (!outlines || !map) return null;
+  if (!sheet || !map) return null;
 
   const total = data.live.headline.shortfall_crore ?? 0;
   const topShare = total ? ranked.reduce((s, d) => s + (d.shortfall_crore ?? 0), 0) / total : null;
@@ -32,10 +37,10 @@ export function DistrictMap({data}: {data: SiteData}) {
     <section className="band survey" id="map" aria-labelledby="map-title">
       <div className="wrap survey__grid">
         <figure className="survey__sheet" aria-labelledby="map-caption">
-          <svg viewBox={`0 0 ${outlines.width} ${outlines.height}`} role="img"
+          <svg viewBox={`0 0 ${sheet.width} ${sheet.height}`} role="img"
             aria-label={`Map of India's districts shaded by the share of mandi arrivals sold below MSP. ${reported} districts reported quotes; the rest are left unshaded.`}
             onPointerLeave={() => setActive(null)}>
-            {outlines.districts.map((o, i) => {
+            {districts.map((o, i) => {
               const d = byIndex.get(i);
               return (
                 <path key={i} d={o.d} className={d ? shade(d.share) : 'district district--none'}
@@ -47,7 +52,7 @@ export function DistrictMap({data}: {data: SiteData}) {
           <p className="survey__readout small num" aria-live="polite">
             {active
               ? `${label(active)}: ${pct(active.share)} of ${int(active.arrivals_qtl)} quintals below MSP, ${crore(active.shortfall_crore)}, ${active.mandis} ${active.mandis === 1 ? 'mandi' : 'mandis'}.`
-              : 'Point at a district to read it.'}
+              : hasFailed ? 'The map outlines did not load. Reload the page to try again.' : 'Point at a district to read it.'}
           </p>
           <figcaption id="map-caption" className="survey__legend xsmall">
             <span className="survey__legend-title">Share of arrivals sold below MSP</span>
