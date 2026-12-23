@@ -3,7 +3,6 @@ import {Theme} from '@astryxdesign/core/theme';
 import {Table, proportional} from '@astryxdesign/core/Table';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Selector} from '@astryxdesign/core/Selector';
-import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {mandiBoardTheme} from '../themes/mandi/mandi-board.js';
 import {inAddress} from '../lib/address';
 import type {Pair, SiteData} from '../lib/data';
@@ -93,7 +92,7 @@ export function Ledger({data}: {data: SiteData}) {
 
   return (
     <Theme theme={mandiBoardTheme} mode="light">
-      <section className="band" id="ledger" aria-labelledby="ledger-title">
+      <section className="band desk" id="ledger" aria-labelledby="ledger-title">
         <div className="wrap">
           <div className="khata">
           <div className="khata__cover" aria-hidden="true" />
@@ -106,10 +105,9 @@ export function Ledger({data}: {data: SiteData}) {
             </p>
           </div>
           <div className="filters">
-            <SegmentedControl label="Crop" value={crop} onChange={(v) => { setCrop(v); setShown(PAGE); }}>
-              <SegmentedControlItem value="all" label="All crops" />
-              {data.live.crops.map((c) => <SegmentedControlItem key={c.crop} value={c.crop} label={cropName(c.crop)} />)}
-            </SegmentedControl>
+            <Selector label="Crop" value={crop === 'all' ? null : crop} hasClear placeholder="All crops" width={200}
+              options={data.live.crops.map((c) => ({value: c.crop, label: cropName(c.crop)}))}
+              onChange={(v) => { setCrop(v ?? 'all'); setShown(PAGE); }} />
             <Selector label="State" options={stateOptions} value={state} hasClear hasSearch placeholder="All states"
               onChange={(v) => { setState(v); setShown(PAGE); }} width={220} />
             <TextInput label="Mandi or district" type="search" value={query} placeholder="For example Kanpur…"

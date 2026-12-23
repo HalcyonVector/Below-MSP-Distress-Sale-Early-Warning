@@ -1,5 +1,5 @@
 import type {SiteData} from '../lib/data';
-import {int, pct} from '../lib/format';
+import {dayRange, int, pct} from '../lib/format';
 
 export function Method({data}: {data: SiteData}) {
   const live = data.live;
@@ -41,8 +41,8 @@ export function Method({data}: {data: SiteData}) {
               </li>
               <li>Arrivals cover what mandis report. Sales to traders outside the mandi are not in the data.</li>
               <li>
-                The repeated-price and flat-arrival screen needs a run of history to fire. The live window holds two
-                report days, so a zero here is not a clean bill.
+                The repeated-price and flat-arrival screen needs a run of history to fire. The live window covers
+                only {dayRange(live.window_days[0], live.window_days[1])}, so a zero here is not a clean bill.
               </li>
               <li>
                 The warning model learned from {data.model.coverage?.length ?? 0} CEDA district panels and scores

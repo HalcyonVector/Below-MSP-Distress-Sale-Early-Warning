@@ -136,7 +136,7 @@ export function Yard({data}: {data: SiteData}) {
                     </text>
                   )}
                   {lane.bins[AT_MSP].length > 1.5 * Math.max(...lane.bins.filter((_, i) => i !== AT_MSP).map((b) => b.length)) && (
-                    <text className="floor__lane-meta" x={mspX + colW * 3 + 10} y={LANE - Math.ceil(lane.bins[AT_MSP].length / PER) * dot + 12}>
+                    <text className="floor__lane-meta" x={mspX + colW * 3 + 10} y={Math.max(30, LANE - Math.ceil(lane.bins[AT_MSP].length / PER) * dot + 12)}>
                       {lane.bins[AT_MSP].length} quotes within 1% above MSP
                     </text>
                   )}

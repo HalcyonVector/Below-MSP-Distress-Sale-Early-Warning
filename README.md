@@ -8,9 +8,9 @@ Built with Python (pandas, LightGBM, scikit-learn, FastAPI, SQLite) for the data
 
 Live demo: [halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning](https://halcyonvector.github.io/Below-MSP-Distress-Sale-Early-Warning/)
 
-![The opening rate board: a chalkboard in a wooden frame with the headline 17% of mandi produce sold below MSP, and the five crops with the largest gap (paddy, groundnut, ragi, bajra and urad) chalked with their MSP, arrival-weighted mandi rate and below-MSP share, above a total shortfall of 15.72 crore rupees](docs/screenshots/hero-rate-board.jpg)
+![The opening rate board: a chalkboard in a wooden frame hung on a limewashed wall with the headline 17% of mandi produce sold below MSP, and the five crops with the largest gap (paddy, groundnut, ragi, bajra and urad) chalked with their MSP, arrival-weighted mandi rate and below-MSP share, above a total shortfall of 15.72 crore rupees](docs/screenshots/hero-rate-board.jpg)
 
-![The district survey map: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 28% of the gap, four of them in Madhya Pradesh](docs/screenshots/district-map.jpg)
+![The district survey map, taped to the limewashed wall: India's districts shaded from grain gold to deep vermilion by the share of arrivals sold below MSP, beside the ten districts holding 28% of the gap, four of them in Madhya Pradesh](docs/screenshots/district-map.jpg)
 
 ---
 
@@ -53,7 +53,7 @@ From the live Agmarknet reports for 18 to 22 December 2026, kept in the daily ar
 
 ### Tracker page
 
-- The look comes from the mandi yard. A chalk rate board in a wooden frame shows the MSP, mandi rate and below-MSP share of the five crops with the largest gap, with the rest summed in one line. Every latest quote is heaped as a grain on a blue tarpaulin against the painted MSP line, with a pointer readout for any grain.
+- The look comes from a walk through a mandi yard. The page is the limewashed wall of the auction shed, and each section is a thing found there. A chalk rate board in a wooden frame shows the MSP, mandi rate and below-MSP share of the five crops with the largest gap, with the rest summed in one line. Every latest quote is heaped as a grain on blue tarpaulins laid over the red-oxide cement floor, against the painted MSP line, with a pointer readout for any grain. The district map is a survey sheet taped to the wall, the ledger is a bahi-khata open on the munim's desk, the warnings are painted on a mustard notice board, and the footer is the godown shutter.
 - A district survey map of the below-MSP share, with the ten districts that hold most of the gap.
 - A state board drawn as rows of jute sacks (one sack per fixed quantity, vermilion for sold below MSP), the mandi ledger set as a bahi-khata, the warning receipt as a weighbridge slip, and the history calendar as a chalk register.
 - The 12 states with the most arrivals, a searchable and filterable mandi ledger, the 7- and 14-day warning lists with their receipt, a weekly history calendar for each CEDA panel, and the model's recall and calibration charts.

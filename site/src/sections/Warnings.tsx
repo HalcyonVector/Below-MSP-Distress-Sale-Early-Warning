@@ -58,6 +58,7 @@ export function Warnings({data}: {data: SiteData}) {
   return (
     <section className="band" id="warnings" aria-labelledby="warnings-title">
       <div className="wrap">
+        <div className="notice">
         <div className="split">
           <div className="head">
             <h2 className="h2" id="warnings-title">
@@ -131,6 +132,7 @@ export function Warnings({data}: {data: SiteData}) {
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </section>
