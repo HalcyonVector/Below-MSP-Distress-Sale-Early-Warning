@@ -273,21 +273,26 @@ body {
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
 @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
 
-/* State board (tile matrix) */
-.board { width: 100%; border-collapse: collapse; }
-.board th, .board td { padding: var(--space-xs) var(--space-sm); text-align: left; border-bottom: 1px solid var(--rule); }
-.board thead th { font-size: var(--text-sm); font-weight: 400; color: var(--ink-muted); vertical-align: bottom; }
-.board th[scope='row'] { font-weight: 400; white-space: nowrap; }
-.board td.num, .board th.num { text-align: right; }
-.board__cell { width: 20%; min-width: 150px; }
-.tile { display: block; height: 30px; position: relative; }
-.tile svg { display: block; width: 100%; height: 30px; overflow: visible; }
-.sack { fill: url(#jute); stroke: var(--mandi-wood-deep); stroke-width: 0.8; }
+/* State crops as a godown stack: twenty sacks a lot, on a wooden pallet */
+.godown { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
+.lot {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) minmax(0, 3fr);
+  gap: var(--space-lg); align-items: end; padding-bottom: var(--space-md); border-bottom: 1px solid var(--rule);
+}
+.lot__name { margin: 0; display: grid; gap: var(--space-3xs); padding-bottom: var(--space-2xs); }
+.lot__state { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1; }
+.lot__crop { color: var(--ink-muted); font-size: var(--text-sm); }
+.lot__stack { display: block; width: 100%; height: auto; overflow: visible; }
+.lot__pallet { fill: var(--mandi-wood); }
+.lot__pallet-foot { fill: var(--mandi-wood-deep); }
+.lot__gap { margin: 0; display: grid; gap: var(--space-3xs); justify-items: end; text-align: right; padding-bottom: var(--space-2xs); }
+.lot__crore { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); line-height: 1; color: var(--heat); }
+.sack { fill: url(#jute); stroke: var(--mandi-wood-deep); stroke-width: 1; }
 .sack--below { fill: url(#jute-red); stroke: var(--mandi-khata-deep); }
-.sack__stitch { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.55; vector-effect: non-scaling-stroke; }
-.board__shortfall { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500; line-height: 1; }
-/* Positioned, so the hidden labels in its cells scroll with it and do not widen the page. */
-.board-wrap { position: relative; overflow-x: auto; }
+@media (max-width: 760px) {
+  .lot { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); }
+  .lot__stack { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* Ledger: a bahi-khata, red cloth cover, ruled pages, a double red margin */
 .khata { border-radius: 4px; overflow: clip; box-shadow: 0 24px 48px -24px var(--shadow); }
